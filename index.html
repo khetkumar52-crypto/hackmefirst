@@ -448,7 +448,7 @@ async function personalFetch(url){
       const r = await fetch(u, {signal:c.signal});
       clearTimeout(t);
       const text = await r.text();
-      if(text && text.length) return text;
+      if(text && text.length && text.indexOf('{') >= 0) return text;
     }catch(e){ /* next */ }
   }
   return null;
