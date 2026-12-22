@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HackMeFirst — the digital bodyguard for small business websites</title>
+<title>HackMeFirst — the digital bodyguard for your accounts</title>
 <meta name="description" content="Type your website address. HackMeFirst reads it like a stranger would and hands you a plain-language list of unlocked doors, ranked fix-tonight to fix-this-month.">
 <style>
   :root{--bg:#0b1220;--card:#111a2e;--line:#1e2a45;--ink:#e8eefc;--dim:#9fb0d0;--acc:#22d3ee;--crit:#f87171;--high:#fbbf24;--pol:#94a3b8}
@@ -70,7 +70,7 @@
 <div class="wrap">
   <header>
     <div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z" fill="#04121c"/></svg></div>
-    <div><div class="brand">Hack<span>Me</span>First</div><div class="tag">the digital bodyguard for small business websites</div></div>
+    <div><div class="brand">Hack<span>Me</span>First</div><div class="tag">the digital bodyguard for your accounts</div></div>
   </header>
 
   <div class="tabs">
@@ -80,7 +80,7 @@
 
   <section id="tab-you">
   <h1>Your accounts have doors too.<br>We check yours before a criminal finds them.</h1>
-  <p class="sub">Four free checks. Nothing is stored, no account, nothing to install. Only check your own things.</p>
+  <p class="sub">Five free checks. Nothing is stored, no account, nothing to install. Only check your own things.</p>
 
   <div class="pnl">
     <h4>1. Was your email in a leak?</h4>
@@ -91,8 +91,8 @@
 
   <div class="pnl">
     <h4>2. Is your password on a criminal's list?</h4>
-    <p class="dim">Criminals trade stolen passwords. Type any password to see if it is on one. Your password never leaves this page: we send only the first 5 letters of its scrambled fingerprint, and even those are useless without the rest.</p>
-    <div class="scanbox"><input id="pwin" type="password" autocomplete="off" placeholder="type any password to test it"><button id="pcheck" type="button">Check password</button></div>
+    <p class="dim">Criminals trade lists of stolen passwords and try them on every account you own. Test a password IDEA here, never one you actually use. We never ask for your real password and nothing you type is sent anywhere: only the first 5 letters of its scrambled fingerprint leave this page, useless without the rest.</p>
+    <div class="scanbox"><input id="pwin" type="password" autocomplete="off" placeholder="test a password idea, not a real one"><button id="pcheck" type="button">Check password</button></div>
     <div id="pout" class="out" hidden></div>
   </div>
 
@@ -113,7 +113,18 @@
     <div id="tri"></div>
   </div>
 
-  <p class="fine">Nothing you type here is saved anywhere. This is a working demo of the HackMeFirst idea. The full product goes further: it attacks a safe practice copy of your accounts, never the real ones, and never asks for a password.</p>
+  <div class="pnl">
+    <h4>5. Watch the criminal attack a safe copy (our signature move)</h4>
+    <p class="dim">This is the heart of HackMeFirst: we attack a COPY, never your real accounts. Below is a practice clinic site we built for exactly this. A criminal walks in in about 30 seconds. Try each step yourself; every link is safe and read-only.</p>
+    <ul class="chk">
+      <li><b>Step 1, the open door:</b> a patient file opens with no login at all. <a style="color:#22d3ee" href="https://khetkumar52-crypto.github.io/hackmefirst-demo/portal/patient.html?id=1001" target="_blank" rel="noopener">Open the patient file</a></li>
+      <li><b>Step 2, the copy machine:</b> change one number in the address (1001 to 1002) and you are reading a different patient's file, no permission asked. <a style="color:#22d3ee" href="https://khetkumar52-crypto.github.io/hackmefirst-demo/portal/patient.html?id=1002" target="_blank" rel="noopener">Open patient 1002</a></li>
+      <li><b>Step 3, the staff door:</b> the staff admin login sits in the open where anyone can find it. <a style="color:#22d3ee" href="https://khetkumar52-crypto.github.io/hackmefirst-demo/admin/" target="_blank" rel="noopener">Open the staff door</a></li>
+    </ul>
+    <p class="dim">Our scanner finds all of this on its own and shows the fix. That is the bodyguard: the criminal's attack, run first, on a copy, so the doors are closed before a real criminal arrives.</p>
+  </div>
+
+  <p class="fine">Nothing you type here is saved anywhere. This is a working demo of the HackMeFirst idea. The full product goes further: it attacks a safe practice copy of your digital life, never your real accounts, read-only by design. Your real passwords stay yours; nothing on this page ever needs them.</p>
   </section>
 
   <section id="tab-shop" hidden>
