@@ -438,6 +438,7 @@ function out(el, html){ el.hidden = false; el.innerHTML = html; }
 
 async function personalFetch(url){
   const tries = [
+    'https://proxy.corsfix.com/?' + url,
     'https://api.allorigins.win/raw?url=' + encodeURIComponent(url),
     'https://r.jina.ai/' + url,
     url
