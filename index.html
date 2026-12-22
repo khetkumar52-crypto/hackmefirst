@@ -472,9 +472,26 @@ $('#bcheck').addEventListener('click', async ()=>{
   const b = $('#bout');
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ out(b,'<p class="dim">That does not look like an email address.</p>'); return; }
   out(b,'<p class="dim">Asking the leak database, one moment...</p>');
-  try{
-    const raw = await personalFetch('https://api.xposedornot.com/v1/check-email/'+encodeURIComponent(email));
-    const d = parseJsonLoose(raw);
+  const xon = 'https://api.xposedornot.com/v1/check-email/'+encodeURIComponent(email);
+  const sources = [
+    'https://r.jina.ai/' + xon,
+    'https://api.allorigins.win/raw?url=' + encodeURIComponent(xon),
+    xon
+  ];
+  let d = null;
+  for(const u of sources){
+    let text = null;
+    try{
+      const c = new AbortController(); const t = setTimeout(()=>c.abort(), 20000);
+      const r = await fetch(u, {signal:c.signal});
+      clearTimeout(t);
+      text = await r.text();
+    }catch(e){ continue; }
+    const cand = parseJsonLoose(text);
+    if(cand && ((cand.breaches && cand.breaches[0]) || (cand.Error && String(cand.Error).toLowerCase().indexOf('not found') >= 0))){
+      d = cand; break;
+    }
+  }
     const list = d && d.breaches && d.breaches[0] ? d.breaches[0] : null;
     const err = d && d.Error ? String(d.Error) : (d && d.error ? String(d.error) : null);
     if(!d || (list === null && !(err && err.toLowerCase().indexOf('not found') >= 0))){
