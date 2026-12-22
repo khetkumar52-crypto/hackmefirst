@@ -48,6 +48,22 @@
   footer{margin-top:40px;color:#5d6f92;font-size:12.5px}
   .err{border-color:#7f1d1d;background:#1a0e12;color:#fecaca}
   .note{margin-top:10px;color:#5d6f92;font-size:12.5px}
+  .tabs{display:flex;gap:8px;margin:20px 0 4px;flex-wrap:wrap}
+  .tabbtn{padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--dim);font-size:14px;font-weight:700;cursor:pointer}
+  .tabbtn.on{background:linear-gradient(135deg,#22d3ee,#6366f1);color:#04121c;border-color:transparent}
+  .pnl{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+  .pnl h4{margin:0 0 6px;font-size:16px}
+  .dim{color:var(--dim);font-size:13.5px}
+  .out{margin-top:12px;padding:14px;border-radius:12px;background:#0e1729;border:1px solid var(--line);font-size:14px}
+  .out b{color:#fff}
+  .chk{margin:8px 0 0;padding-left:18px}
+  .chk li{margin-bottom:8px;font-size:14px;color:var(--dim)}
+  .chk li b{color:var(--ink)}
+  .tri{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#0e1729}
+  .tmsg{margin:0 0 10px;font-size:14px}
+  .tbtns{display:flex;gap:8px}
+  .tbtns button{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font-size:13px}
+  .tres{margin-top:10px;color:var(--dim);font-size:13.5px}
 </style>
 </head>
 <body>
@@ -57,6 +73,50 @@
     <div><div class="brand">Hack<span>Me</span>First</div><div class="tag">the digital bodyguard for small business websites</div></div>
   </header>
 
+  <div class="tabs">
+    <button id="tabbtn-you" class="tabbtn on" type="button">Protect yourself</button>
+    <button id="tabbtn-shop" class="tabbtn" type="button">Protect your shop's website</button>
+  </div>
+
+  <section id="tab-you">
+  <h1>Your accounts have doors too.<br>We check yours before a criminal finds them.</h1>
+  <p class="sub">Four free checks. Nothing is stored, no account, nothing to install. Only check your own things.</p>
+
+  <div class="pnl">
+    <h4>1. Was your email in a leak?</h4>
+    <p class="dim">When a website gets robbed, criminals sell its member list. This checks if your email sits on any known list.</p>
+    <div class="scanbox"><input id="bemail" type="email" autocomplete="off" placeholder="you@example.com"><button id="bcheck" type="button">Check my email</button></div>
+    <div id="bout" class="out" hidden></div>
+  </div>
+
+  <div class="pnl">
+    <h4>2. Is your password on a criminal's list?</h4>
+    <p class="dim">Criminals trade stolen passwords. Type any password to see if it is on one. Your password never leaves this page: we send only the first 5 letters of its scrambled fingerprint, and even those are useless without the rest.</p>
+    <div class="scanbox"><input id="pwin" type="password" autocomplete="off" placeholder="type any password to test it"><button id="pcheck" type="button">Check password</button></div>
+    <div id="pout" class="out" hidden></div>
+  </div>
+
+  <div class="pnl">
+    <h4>3. Lock your doors (10 minutes, do it tonight)</h4>
+    <ul class="chk">
+      <li><b>Instagram:</b> Settings, then Accounts Centre, then Password and security, then Two-factor authentication. Turn it on.</li>
+      <li><b>Gmail:</b> myaccount.google.com/security, turn on 2-Step Verification, then open "Your devices" and sign out anything you do not know.</li>
+      <li><b>WhatsApp:</b> Settings, Account, Two-step verification. Turn it on.</li>
+      <li><b>Passwords:</b> one long password per important account. A sentence with a number works, like redTigerEats2mangoes.</li>
+      <li><b>Recovery:</b> put a real phone number and a backup email on Google and Instagram now, before you need them.</li>
+    </ul>
+  </div>
+
+  <div class="pnl">
+    <h4>4. Spot the fake (practice)</h4>
+    <p class="dim">Most criminals never break a door. They ask you to open it. Practise here.</p>
+    <div id="tri"></div>
+  </div>
+
+  <p class="fine">Nothing you type here is saved anywhere. This is a working demo of the HackMeFirst idea. The full product goes further: it attacks a safe practice copy of your accounts, never the real ones, and never asks for a password.</p>
+  </section>
+
+  <section id="tab-shop" hidden>
   <h1>Your website has doors.<br>We check which ones a stranger can open.</h1>
   <p class="sub">Type your address. We read your site exactly the way a stranger's browser would, touch nothing, and hand you a plain-language list ranked from fix-tonight to fix-this-month.</p>
 
@@ -74,6 +134,8 @@
     <div><h4>1. You type your address</h4><p>That is the whole signup. No account, no card, nothing to install.</p></div>
     <div><h4>2. We read like a stranger</h4><p>The bodyguard walks your site from the outside: pages, forms, side doors, leftover files.</p></div>
     <div><h4>3. You get the list</h4><p>Every door found, why it matters in money words, and the exact fix. Fix tonight, then re-run.</p></div>
+  </section>
+
   </section>
 
   <footer>HackMeFirst practice target and demo engine by Khetkumar. This scan covers the surface only. It does NOT cover: what happens after login, your server's setup, malware already inside, or your APIs. A clean surface is good news, not proof of safety.</footer>
@@ -361,6 +423,84 @@ function render(scanned, isDemo){
 
 $('#scanForm').addEventListener('submit', e=>{ e.preventDefault(); scan($('#url').value); });
 $('#demoBtn').addEventListener('click', ()=>{ $('#url').value = DEMO; scan(DEMO); });
+
+function showTab(which){
+  $('#tab-you').hidden = which!=='you';
+  $('#tab-shop').hidden = which!=='shop';
+  $('#tabbtn-you').classList.toggle('on', which==='you');
+  $('#tabbtn-shop').classList.toggle('on', which==='shop');
+  window.scrollTo({top:0});
+}
+$('#tabbtn-you').addEventListener('click', ()=>showTab('you'));
+$('#tabbtn-shop').addEventListener('click', ()=>showTab('shop'));
+
+function out(el, html){ el.hidden = false; el.innerHTML = html; }
+
+$('#bcheck').addEventListener('click', async ()=>{
+  const email = $('#bemail').value.trim().toLowerCase();
+  const b = $('#bout');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ out(b,'<p class="dim">That does not look like an email address.</p>'); return; }
+  out(b,'<p class="dim">Asking the leak database, one moment...</p>');
+  try{
+    const r = await grab('https://api.xposedornot.com/v1/check-email/'+encodeURIComponent(email));
+    const d = JSON.parse(r.text);
+    const list = d && d.breaches && d.breaches[0] ? d.breaches[0] : [];
+    if(!list.length){
+      out(b,'<p><b>Good news:</b> this email does not appear in any leak we could check.</p><p class="dim">Keep it that way: unique passwords plus 2-factor on every important account.</p>');
+      return;
+    }
+    const shown = list.slice(0,15);
+    out(b,'<p><b>'+list.length+' leaks</b> include this email'+(list.length>15?' (showing 15)':'')+':</p><p class="dim">'+shown.map(esc).join(', ')+'</p><p><b>What this means:</b> the password you used on those sites is now in criminal hands.</p><p><b>Do tonight:</b> change the password on every site from that list, never reuse the old one, and turn on 2-factor.</p>');
+  }catch(e){ out(b,'<p class="dim">Could not reach the leak database just now. Try again in a minute.</p>'); }
+});
+
+$('#pcheck').addEventListener('click', async ()=>{
+  const pw = $('#pwin').value;
+  const p = $('#pout');
+  if(!pw){ out(p,'<p class="dim">Type something first.</p>'); return; }
+  out(p,'<p class="dim">Checking the fingerprint database...</p>');
+  try{
+    const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(pw));
+    const hex = Array.from(new Uint8Array(buf)).map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
+    const r = await grab('https://api.pwnedpasswords.com/range/'+hex.slice(0,5));
+    const suffix = hex.slice(5);
+    let n = 0;
+    for(const line of r.text.split('\n')){
+      const parts = line.trim().split(':');
+      if(parts[0]===suffix){ n = parseInt(parts[1],10)||0; break; }
+    }
+    $('#pwin').value = '';
+    if(n>0){
+      out(p,'<p><b>Found '+n.toLocaleString()+' times</b> in criminal password dumps.</p><p class="dim">Criminals try these first. Anything this password unlocks, they can walk into.</p><p><b>Do tonight:</b> change it everywhere you used it and make the new one a long sentence with a number.</p>');
+    } else {
+      out(p,'<p><b>Not in the known dumps.</b> Good start.</p><p class="dim">This only checks known leaks. A long unique password plus 2-factor is what actually keeps you safe.</p>');
+    }
+  }catch(e){ out(p,'<p class="dim">Could not reach the fingerprint database. Try again in a minute.</p>'); }
+});
+
+const TRAIN = [
+  {msg:'Your Instagram will be deleted in 24 hours. Log in here to save it: instagram-verify.help', fake:true, tell:'Real Instagram never threatens you with a countdown or mails you a login link. A countdown means pressure, and pressure means trap.'},
+  {msg:'Google Security: a new device just signed in to your account from Lahore. If this was not you, open myaccount.google.com and change your password.', fake:false, tell:'This is what real security mail looks like: no threats, no "type your password here", it tells you to walk there yourself.'},
+  {msg:'EasyPaisa Lucky Draw: You won Rs 50,000! Send Rs 500 as a processing fee to claim your prize.', fake:true, tell:'Nobody real gives you money and asks for money back. Prize plus fee is always a trap.'},
+  {msg:'Your bank: unusual activity detected. Confirm your card number on this secure page: bank-secure-confirm.com', fake:true, tell:'Banks never ask for full card numbers or passwords on a link, and that address is not your bank\'s address.'}
+];
+function renderTri(){
+  const t = $('#tri');
+  t.innerHTML = TRAIN.map((x,i)=>
+    '<div class="tri"><p class="tmsg">'+esc(x.msg)+'</p><div class="tbtns">'
+    +'<button data-i="'+i+'" data-a="fake">Fake</button>'
+    +'<button data-i="'+i+'" data-a="real">Looks real</button>'
+    +'</div><div class="tres" id="tres'+i+'" hidden></div></div>'
+  ).join('');
+  t.querySelectorAll('button').forEach(btn=>btn.addEventListener('click', ()=>{
+    const x = TRAIN[+btn.dataset.i];
+    const res = $('#tres'+btn.dataset.i);
+    const good = (btn.dataset.a==='fake') === x.fake;
+    res.hidden = false;
+    res.innerHTML = '<p><b>'+(good?'Correct. ':'Not quite. ')+'</b>'+esc(x.tell)+'</p>';
+  }));
+}
+renderTri();
 </script>
 </body>
 </html>
