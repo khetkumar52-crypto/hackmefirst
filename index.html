@@ -200,7 +200,7 @@ function checkPage(url, html, isHome){
     else if(styles===2) find('POLISH','phones2','Two phone number formats on one page', 'Small inconsistency, but it reads as nobody-proofreading.', 'Details are how trust is judged online.', 'Pick one format and use it everywhere.');
 
     // copyright year
-    const years = [...html.matchAll(/(?:©|&copy;|copyright)[^\d]{0,20}((?:19|20)\d{2})/gi)].map(m=>+m[1]);
+    const years = [...html.matchAll(/(?:©|&copy;|copyright|\(c\))[^<\d]{0,80}?((?:19|20)\d{2})/gi)].map(m=>+m[1]);
     if(years.length){
       const max = Math.max(...years);
       const nowY = new Date().getFullYear();
@@ -234,12 +234,16 @@ async function scan(raw){
 
   // robots.txt
   setStatus('Reading robots.txt, the file attackers read first...');
-  const rob = await grab(abs(base.origin,'/robots.txt'));
+  const rob = await grab(abs(base.href,'robots.txt'));
   const probeList = [];
+  const BACKUP_NAMES = ['backup.sql','db.sql','dump.sql','database.sql','site_backup.sql','site_backup_2019.sql','backup.zip','db.sqlite'];
   if(rob.ok && rob.status===200 && rob.text){
     const dis = [...rob.text.matchAll(/^\s*disallow:\s*(\S+)/gim)].map(m=>m[1]);
     for(const p of dis.slice(0,8)){
-      if(/backup|dump|\.sql|\.env|config|secret|db\b|database/i.test(p)) probeList.push(p);
+      if(!/backup|dump|\.sql|\.env|config|secret|db\b|database|admin/i.test(p)) continue;
+      probeList.push(p);
+      if(/\/$/.test(p) && /backup|dump|db|database/i.test(p))
+        for(const n of BACKUP_NAMES) probeList.push(p+n);
     }
   }
 
@@ -248,16 +252,18 @@ async function scan(raw){
   const fixed = ['/.env','/admin/','/phpmyadmin/'];
   for(const p of fixed) probeList.push(p);
 
-  for(const p of [...new Set(probeList)].slice(0,10)){
-    const full = abs(base.origin, p);
+  for(const p of [...new Set(probeList)].slice(0,14)){
+    const full = abs(base.href, p.replace(/^\//,''));
     if(!full) continue;
     probesRun++;
     const r = await grab(full);
     if(r.ok && r.status===200 && r.text){
-      if(/\.env$/.test(p)) find('CRITICAL','probe-'+p,'A secrets file (.env) is downloadable', 'The file that usually holds database passwords and API keys is sitting where the web can serve it.', 'One download and a stranger holds the keys to your data.', 'Move the file out of the web folder and rotate every key inside it.');
-      else if(/phpmyadmin/i.test(p)) find('CRITICAL','probe-'+p,'A database control panel is reachable by anyone', 'phpMyAdmin answers on the public site.', 'Whoever finds it gets a login page to your entire database.', 'Put it behind a VPN or an allowlist, never on the public path.');
-      else if(/admin/i.test(p)) find('HIGH','probe-'+p,'An admin login page is open to the whole internet', 'The staff login answers publicly at '+p+'.', 'Many sites run this way; the danger is a weak or default password on that door.', 'Use a long unique password, turn on 2FA, and limit the login to known IPs if you can.');
-      else find('CRITICAL','probe-'+p,'robots.txt advertises a private file and it is downloadable ('+p+')', 'robots.txt lists a sensitive path, and that path really answers.', 'robots.txt is a public signpost; attackers read it first and you just confirmed the file exists.', 'Delete the file from the server and never keep backups inside the web folder.');
+      const pth = new URL(full).pathname;
+      if(/\.env$/.test(pth)) find('CRITICAL','probe-'+pth,'A secrets file (.env) is downloadable', 'The file that usually holds database passwords and API keys is sitting where the web can serve it.', 'One download and a stranger holds the keys to your data.', 'Move the file out of the web folder and rotate every key inside it.');
+      else if(/phpmyadmin/i.test(pth)) find('CRITICAL','probe-'+pth,'A database control panel is reachable by anyone', 'phpMyAdmin answers on the public site.', 'Whoever finds it gets a login page to your entire database.', 'Put it behind a VPN or an allowlist, never on the public path.');
+      else if(/\.(sql|zip|sqlite)$/i.test(pth)) find('CRITICAL','probe-'+pth,'A database backup file is downloadable ('+pth+')', 'robots.txt pointed at this corner, and the file sitting inside really answers.', 'One download and a stranger holds your data structure and password hashes.', 'Delete the file from the server and never keep backups inside the web folder.');
+      else if(/admin/i.test(pth)) find('HIGH','probe-'+pth,'An admin login page is open to the whole internet', 'The staff login answers publicly at '+pth+'.', 'Many sites run this way; the danger is a weak or default password on that door.', 'Use a long unique password, turn on 2FA, and limit the login to known IPs if you can.');
+      else find('CRITICAL','probe-'+pth,'robots.txt advertises a private file and it is downloadable ('+pth+')', 'robots.txt lists a sensitive path, and that path really answers.', 'robots.txt is a public signpost; attackers read it first and you just confirmed the file exists.', 'Delete the file from the server and never keep backups inside the web folder.');
     }
   }
 
