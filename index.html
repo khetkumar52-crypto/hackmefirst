@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HackMeFirst — the digital bodyguard for small business websites</title>
+<meta name="description" content="Type your website address. HackMeFirst reads it like a stranger would and hands you a plain-language list of unlocked doors, ranked fix-tonight to fix-this-month.">
+<style>
+  :root{--bg:#0b1220;--card:#111a2e;--line:#1e2a45;--ink:#e8eefc;--dim:#9fb0d0;--acc:#22d3ee;--crit:#f87171;--high:#fbbf24;--pol:#94a3b8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.5}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+  header{display:flex;gap:12px;align-items:center;padding:20px 0 8px}
+  .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#22d3ee,#6366f1);display:flex;align-items:center;justify-content:center;flex:none}
+  .brand{font-weight:800;font-size:20px;letter-spacing:.2px}
+  .brand span{color:var(--acc)}
+  .tag{color:var(--dim);font-size:13px}
+  h1{font-size:clamp(26px,5.2vw,42px);line-height:1.14;margin:34px 0 12px;letter-spacing:-.5px}
+  .sub{color:var(--dim);max-width:640px;margin:0 0 26px}
+  .scanbox{display:flex;gap:10px;flex-wrap:wrap}
+  .scanbox input{flex:1 1 300px;min-width:0;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:#0e1729;color:var(--ink);font-size:16px}
+  .scanbox input:focus{outline:2px solid var(--acc);outline-offset:1px}
+  .scanbox button{padding:14px 22px;border:0;border-radius:12px;background:linear-gradient(135deg,#22d3ee,#6366f1);color:#04121c;font-weight:800;font-size:16px;cursor:pointer}
+  .ghost{margin-top:12px;background:none;border:1px dashed var(--line);color:var(--dim);padding:10px 16px;border-radius:12px;cursor:pointer;font-size:14px}
+  .ghost:hover{color:var(--ink);border-color:var(--acc)}
+  .fine{color:#5d6f92;font-size:12px;margin-top:14px}
+  #status{margin-top:22px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--dim);font-size:14px}
+  .score{margin-top:26px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .score .num{font-size:44px;font-weight:800}
+  .score .lbl{color:var(--dim)}
+  .group{margin-top:22px}
+  .group h3{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:1px}
+  .item{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px}
+  .chip{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;margin-right:8px;vertical-align:2px}
+  .c-critical{background:#43140d;color:var(--crit)}
+  .c-high{background:#3b2a08;color:var(--high)}
+  .c-polish{background:#1e293b;color:var(--pol)}
+  .item b{font-size:15.5px}
+  .item p{margin:7px 0 0;color:var(--dim);font-size:14px}
+  .item p strong{color:var(--ink);font-weight:600}
+  .honest{margin-top:26px;padding:16px;border:1px dashed var(--line);border-radius:14px;color:var(--dim);font-size:13.5px}
+  .actions{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+  .actions button{background:none;border:1px solid var(--line);color:var(--ink);padding:10px 16px;border-radius:12px;cursor:pointer;font-size:14px}
+  .how{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .how div{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  .how h4{margin:0 0 6px;font-size:15px}
+  .how p{margin:0;color:var(--dim);font-size:13.5px}
+  footer{margin-top:40px;color:#5d6f92;font-size:12.5px}
+  .err{border-color:#7f1d1d;background:#1a0e12;color:#fecaca}
+  .note{margin-top:10px;color:#5d6f92;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z" fill="#04121c"/></svg></div>
+    <div><div class="brand">Hack<span>Me</span>First</div><div class="tag">the digital bodyguard for small business websites</div></div>
+  </header>
+
+  <h1>Your website has doors.<br>We check which ones a stranger can open.</h1>
+  <p class="sub">Type your address. We read your site exactly the way a stranger's browser would, touch nothing, and hand you a plain-language list ranked from fix-tonight to fix-this-month.</p>
+
+  <form id="scanForm" class="scanbox">
+    <input id="url" inputmode="url" autocomplete="off" placeholder="yourwebsite.com" aria-label="Website address">
+    <button type="submit">Check my site</button>
+  </form>
+  <button id="demoBtn" class="ghost" type="button">or watch it catch every hole in our live practice target</button>
+  <p class="fine">Read-only and safe: no exploit code, no passwords asked, nothing changed. Only scan sites you own or have permission to test.</p>
+
+  <section id="status" hidden></section>
+  <section id="report" hidden></section>
+
+  <section class="how">
+    <div><h4>1. You type your address</h4><p>That is the whole signup. No account, no card, nothing to install.</p></div>
+    <div><h4>2. We read like a stranger</h4><p>The bodyguard walks your site from the outside: pages, forms, side doors, leftover files.</p></div>
+    <div><h4>3. You get the list</h4><p>Every door found, why it matters in money words, and the exact fix. Fix tonight, then re-run.</p></div>
+  </section>
+
+  <footer>HackMeFirst practice target and demo engine by Khetkumar. This scan covers the surface only. It does NOT cover: what happens after login, your server's setup, malware already inside, or your APIs. A clean surface is good news, not proof of safety.</footer>
+</div>
+
+<script>
+'use strict';
+const DEMO = 'https://khetkumar52-crypto.github.io/hackmefirst-demo/';
+const $ = s => document.querySelector(s);
+const statusEl = $('#status'), reportEl = $('#report');
+
+let modeLock = null;
+function proxied(u, name){
+  if(name==='proxy1') return 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u);
+  if(name==='proxy2') return 'https://corsproxy.io/?url=' + encodeURIComponent(u);
+  return u;
+}
+async function grab(url){
+  const modes = modeLock ? [modeLock] : ['direct','proxy1','proxy2'];
+  for(const m of modes){
+    try{
+      const c = new AbortController(); const t = setTimeout(()=>c.abort(), 15000);
+      const r = await fetch(proxied(url,m), {signal:c.signal, redirect:'follow'});
+      clearTimeout(t);
+      const text = await r.text();
+      if(text && text.length){
+        if(!modeLock) modeLock = m;
+        return {ok:true, status:r.status, text, mode:m};
+      }
+      return {ok:false, status:r.status, text:'', mode:m};
+    }catch(e){ /* try next mode */ }
+  }
+  return {ok:false, status:0, text:'', mode:'none'};
+}
+
+let findings = [], seen = new Set(), pagesRead = 0, probesRun = 0, homepageVia = 'direct';
+function find(sev, key, title, what, why, fix){
+  if(seen.has(key)) return;
+  seen.add(key);
+  findings.push({sev, title, what, why, fix});
+}
+function setStatus(msg, isErr){
+  statusEl.hidden = false;
+  statusEl.className = isErr ? 'err' : '';
+  statusEl.textContent = msg;
+}
+
+const STOP = new Set(['the','and','for','in','of','a','to','with','your','near','me','at','on','our','we','you','is','are']);
+const SPAM = ['best','cheap','top','free','online','number','address','price'];
+
+function checkPage(url, html, isHome){
+  pagesRead++;
+  const pageUrl = new URL(url);
+  try{
+    // unencrypted page itself
+    if(pageUrl.protocol === 'http:')
+      find('HIGH','scheme-http','The site opens on unencrypted http', 'The address starts with http, not https.', 'Anything a visitor types (name, phone) travels readable, like a postcard anyone on the route can read.', 'Turn on the free HTTPS certificate (Let\'s Encrypt) and redirect every visitor to https.');
+
+    // title
+    const tm = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    const title = tm ? tm[1].replace(/\s+/g,' ').trim() : '';
+    if(isHome){
+      if(!title){ find('HIGH','no-title','The page has no title at all', 'The browser tab and search results have nothing to show.', 'Google shows a blank line where your name should be.', 'Write one: what you are, where you are.'); }
+      else{
+        const counts = {};
+        title.toLowerCase().split(/[\s|,]+/).forEach(w=>{
+          if(w.length>=4 && !STOP.has(w)) counts[w]=(counts[w]||0)+1;
+        });
+        const rep = Object.entries(counts).find(([w,c])=>c>=3);
+        if(rep || title.length>95){
+          find('HIGH','title-stuffing','The title tag is keyword-stuffed and never says your name', 'The title repeats search words ('+(rep?'"'+rep[0]+'" ':'')+(title.length>95?'too long, '+title.length+' characters':'')+') instead of leading with the business name.', 'Customers skim past lists of keywords; a name builds the trust that makes them call.', 'Lead with the real name, then one clear service and city.');
+        }
+      }
+      const md = html.match(/<meta[^>]+name=["']description["'][^>]*>/i);
+      const mdc = md ? (md[0].match(/content=["']([^"']*)/i)||[])[1] : '';
+      if(!mdc || !mdc.trim())
+        find('POLISH','no-meta','No description written for search results', 'Search engines must guess what to write under your link.', 'A guessed line can say anything; yours should make the phone ring.', 'Add one sentence: who you help, what you do, where.');
+    }
+
+    // source-comment secrets
+    const cm = html.match(/<!--([\s\S]*?)-->/g) || [];
+    for(const c of cm){
+      if(/pass\s*(word)?|pwd|secret|api[_-]?key|token\s*[:=]/i.test(c)){
+        find('CRITICAL','comment-secret-'+encodeURIComponent(c).slice(0,16),'Source code comments mention a password or secret', 'A note written inside the page code contains something secret-looking.', 'Anyone can read a page\'s source with one right-click; comments are public.', 'Delete every secret from comments; keep them in a password manager, never in code.');
+        break;
+      }
+    }
+
+    // forms
+    for(const fm of (html.match(/<form[^>]*>/gi) || [])){
+      const am = fm.match(/action=["']([^"']+)["']/i);
+      if(!am) continue;
+      const act = am[1];
+      if(/^mailto:/i.test(act)){
+        const addr = act.replace(/^mailto:/i,'').split('?')[0];
+        const dom = addr.split('@').pop().toLowerCase();
+        if(/^(gmail|yahoo|hotmail|outlook)\.[a-z]+$/i.test(dom))
+          find('CRITICAL','mailto-'+dom,'A form mails enquiries to a free or mistyped address ('+addr+')', 'The contact or booking form sends messages to a generic freemail domain.', 'Real businesses send from their own domain; a gmail form looks fake and often dies silently.', 'Point the form at a mailbox on your own domain and test it weekly.');
+      } else if(/^http:\/\//i.test(act)){
+        find('CRITICAL','form-http','A form submits over unencrypted http', 'What visitors type into this form travels the network readable.', 'Names, phone numbers and messages can be picked up in transit.', 'Point the form at https and re-test.');
+      }
+    }
+
+    // mixed content
+    if(pageUrl.protocol === 'https:'){
+      for(const mm of (html.match(/(?:src|href)=["']http:\/\/[^"']+/gi) || [])){
+        if(!/w3\.org|schema\.org/.test(mm)){
+          find('HIGH','mixed-content','The https page loads parts over insecure http', 'Some images or scripts are fetched with http while the page is https.', 'Browsers warn or block these, and the padlock stops looking trustworthy.', 'Change every http link to https or a relative path.');
+          break;
+        }
+      }
+    }
+
+    // phone formats
+    const phones = {};
+    for(const pm of (html.match(/[+(0]\d[\d().\-\s]{7,}\d/g) || [])){
+      const d = pm.replace(/\D/g,'');
+      if(d.length<9 || d.length>13) continue;
+      const style = (pm.includes('+')?'P':'') + (pm.includes('(')?'B':'') + (pm.includes('-')?'H':pm.includes('.')?'D':pm.includes(' ')?'S':'N');
+      phones[style] = (phones[style]||0)+1;
+    }
+    const styles = Object.keys(phones).length;
+    if(styles>=3) find('HIGH','phones','Different phone number formats sit side by side', 'The same number style appears written '+styles+' different ways on one page.', 'People copy the wrong one, or assume nobody checks the site, and both cost calls.', 'Pick one format and use it everywhere.');
+    else if(styles===2) find('POLISH','phones2','Two phone number formats on one page', 'Small inconsistency, but it reads as nobody-proofreading.', 'Details are how trust is judged online.', 'Pick one format and use it everywhere.');
+
+    // copyright year
+    const years = [...html.matchAll(/(?:©|&copy;|copyright)[^\d]{0,20}((?:19|20)\d{2})/gi)].map(m=>+m[1]);
+    if(years.length){
+      const max = Math.max(...years);
+      const nowY = new Date().getFullYear();
+      if(max < nowY) find('POLISH','copyright','Copyright year is stale ('+max+')', 'The footer still says a year '+ (nowY-max) +' years ago.', 'An old year is the site\'s single loudest \'nobody works here\' signal.', 'Auto-set the year in code so it never goes stale again.');
+    }
+  }catch(e){ /* one broken check must never kill the scan */ }
+}
+
+function abs(base, path){ try{ return new URL(path, base).href; }catch(e){ return null; } }
+
+async function scan(raw){
+  findings = []; seen = new Set(); pagesRead = 0; probesRun = 0; modeLock = null; homepageVia = 'direct';
+  reportEl.hidden = true;
+  statusEl.hidden = false; statusEl.className=''; statusEl.textContent = 'Waking the bodyguard...';
+
+  let u = raw.trim();
+  if(u && !/^https?:\/\//i.test(u)) u = 'https://' + u;
+  let base;
+  try{ base = new URL(u); }catch(e){ setStatus('That does not look like a website address. Try something like yourclinic.com', true); return; }
+
+  const isDemo = base.hostname === 'khetkumar52-crypto.github.io' && base.pathname.indexOf('/hackmefirst-demo')===0;
+
+  setStatus('Reading the homepage the way a stranger would...');
+  const home = await grab(base.href);
+  if(!home.ok || !home.text){
+    setStatus('Could not read the site from inside this browser. Some sites block outside readers (and this browser-only demo reads through public relays that those blocks defeat). The real product reads from its own server, where this wall does not exist. Try the practice target below.', true);
+    return;
+  }
+  homepageVia = home.mode;
+  checkPage(base.href, home.text, true);
+
+  // robots.txt
+  setStatus('Reading robots.txt, the file attackers read first...');
+  const rob = await grab(abs(base.origin,'/robots.txt'));
+  const probeList = [];
+  if(rob.ok && rob.status===200 && rob.text){
+    const dis = [...rob.text.matchAll(/^\s*disallow:\s*(\S+)/gim)].map(m=>m[1]);
+    for(const p of dis.slice(0,8)){
+      if(/backup|dump|\.sql|\.env|config|secret|db\b|database/i.test(p)) probeList.push(p);
+    }
+  }
+
+  // fixed side doors
+  setStatus('Knocking on the usual side doors...');
+  const fixed = ['/.env','/admin/','/phpmyadmin/'];
+  for(const p of fixed) probeList.push(p);
+
+  for(const p of [...new Set(probeList)].slice(0,10)){
+    const full = abs(base.origin, p);
+    if(!full) continue;
+    probesRun++;
+    const r = await grab(full);
+    if(r.ok && r.status===200 && r.text){
+      if(/\.env$/.test(p)) find('CRITICAL','probe-'+p,'A secrets file (.env) is downloadable', 'The file that usually holds database passwords and API keys is sitting where the web can serve it.', 'One download and a stranger holds the keys to your data.', 'Move the file out of the web folder and rotate every key inside it.');
+      else if(/phpmyadmin/i.test(p)) find('CRITICAL','probe-'+p,'A database control panel is reachable by anyone', 'phpMyAdmin answers on the public site.', 'Whoever finds it gets a login page to your entire database.', 'Put it behind a VPN or an allowlist, never on the public path.');
+      else if(/admin/i.test(p)) find('HIGH','probe-'+p,'An admin login page is open to the whole internet', 'The staff login answers publicly at '+p+'.', 'Many sites run this way; the danger is a weak or default password on that door.', 'Use a long unique password, turn on 2FA, and limit the login to known IPs if you can.');
+      else find('CRITICAL','probe-'+p,'robots.txt advertises a private file and it is downloadable ('+p+')', 'robots.txt lists a sensitive path, and that path really answers.', 'robots.txt is a public signpost; attackers read it first and you just confirmed the file exists.', 'Delete the file from the server and never keep backups inside the web folder.');
+    }
+  }
+
+  // demo deep checks
+  if(isDemo){
+    setStatus('Practice target detected: running the deep suite...');
+    const rec = await grab(abs(base.origin,'/hackmefirst-demo/booking/records.html'));
+    probesRun++;
+    if(rec.ok && rec.status===200 && /<table/i.test(rec.text))
+      find('CRITICAL','demo-records','Patient records are readable with no login', 'A page listing patient names and numbers is served to anyone who knows the address.', 'This is the deepest kind of hole: private data, no door at all.', 'Require a staff login before the page returns a single row.');
+    const idor = await grab(abs(base.origin,'/hackmefirst-demo/portal/patient.html?id=1001'));
+    probesRun++;
+    if(idor.ok && idor.status===200 && /Showing record for booking ID/i.test(idor.text))
+      find('CRITICAL','demo-idor','Any patient record is served to whoever guesses the ID', 'The portal takes the record number straight from the address bar with no login check.', 'Change the number in the URL, see the next patient. That is an IDOR, a favourite criminal trick.', 'Check the logged-in staff member owns the record before showing anything.');
+  }
+
+  // crawl inner pages
+  setStatus('Reading the inner pages...');
+  const hrefs = [...home.text.matchAll(/href=["']([^"']+)["']/gi)].map(m=>m[1]);
+  const inner = new Set();
+  for(const h of hrefs){
+    if(/^(mailto:|tel:|javascript:|#)/i.test(h)) continue;
+    if(/^https?:\/\//i.test(h)){
+      try{ if(new URL(h).hostname !== base.hostname) continue; }catch(e){ continue; }
+    }
+    let p; try{ p = new URL(h, base.href); }catch(e){ continue; }
+    if(p.hostname !== base.hostname) continue;
+    const key = p.pathname + p.search;
+    if(key==='/' || key==='' || inner.has(key)) continue;
+    inner.add(key);
+    if(inner.size>=5) break;
+  }
+  for(const key of inner){
+    const full = base.origin + key;
+    const r = await grab(full);
+    if(r.ok && r.status===200) checkPage(full, r.text, false);
+  }
+
+  render(base.href, isDemo);
+}
+
+function score(){
+  let s = 10;
+  for(const f of findings) s -= f.sev==='CRITICAL'?2 : f.sev==='HIGH'?1 : 0.5;
+  return Math.max(1, Math.min(10, s)).toFixed(1).replace(/\.0$/,'');
+}
+function esc(s){ const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function render(scanned, isDemo){
+  statusEl.hidden = true;
+  const crit = findings.filter(f=>f.sev==='CRITICAL').length;
+  const high = findings.filter(f=>f.sev==='HIGH').length;
+  const pol = findings.filter(f=>f.sev==='POLISH').length;
+  const order = {CRITICAL:0, HIGH:1, POLISH:2};
+  findings.sort((a,b)=>order[a.sev]-order[b.sev]);
+
+  let body = '';
+  body += '<div class="score"><div class="num">'+score()+'<span style="font-size:18px;color:var(--dim)">/10</span></div><div class="lbl"><b>Website posture</b><br>'+crit+' critical, '+high+' important, '+pol+' polish findings across '+pagesRead+' page'+(pagesRead===1?'':'s')+' and '+probesRun+' side-door checks.</div></div>';
+
+  if(homepageVia !== 'direct')
+    body += '<p class="note">Note: your site blocks direct browser reads, so this scan read through a public relay. The real product reads from its own server and does not need this.</p>';
+
+  const groups = [['Fix tonight','CRITICAL'],['Fix this month','HIGH'],['Polish when free','POLISH']];
+  for(const [g,sev] of groups){
+    const items = findings.filter(f=>f.sev===sev);
+    if(!items.length) continue;
+    body += '<div class="group"><h3>'+g+'</h3>';
+    for(const f of items){
+      body += '<div class="item"><span class="chip c-'+f.sev.toLowerCase()+'">'+f.sev+'</span><b>'+esc(f.title)+'</b>'
+        + '<p><strong>What this means:</strong> '+esc(f.what)+'</p>'
+        + '<p><strong>Why it costs money:</strong> '+esc(f.why)+'</p>'
+        + '<p><strong>The fix:</strong> '+esc(f.fix)+'</p></div>';
+    }
+    body += '</div>';
+  }
+  if(!findings.length)
+    body += '<div class="item"><b>Nothing found on the surface.</b><p>That is genuinely good news, and it is not proof of safety: read the not-covered list below. The real product also checks what lives behind logins and inside your server.</p></div>';
+
+  body += '<div class="honest"><b>What this scan does NOT cover</b><br>It reads pages and files exactly as a stranger\'s browser would: no exploit code, no password guessing, nothing touched. It cannot see what happens after login, your server\'s settings, malware already inside, or your APIs. A clean surface is good news, not proof.</div>';
+  body += '<div class="actions"><button id="again">Scan again</button><button id="dl">Download report</button></div>';
+
+  reportEl.innerHTML = body;
+  reportEl.hidden = false;
+  $('#again').onclick = ()=>{ reportEl.hidden = true; window.scrollTo({top:0, behavior:'smooth'}); };
+  $('#dl').onclick = ()=>{
+    let t = 'HackMeFirst report for '+scanned+'\n'+'Website posture: '+score()+'/10\n\n';
+    for(const f of findings) t += '['+f.sev+'] '+f.title+'\n  What: '+f.what+'\n  Why it costs money: '+f.why+'\n  Fix: '+f.fix+'\n\n';
+    t += 'This scan covers the surface only and touches nothing.\n';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([t], {type:'text/plain'}));
+    a.download = 'hackmefirst-report.txt'; a.click();
+  };
+  reportEl.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+$('#scanForm').addEventListener('submit', e=>{ e.preventDefault(); scan($('#url').value); });
+$('#demoBtn').addEventListener('click', ()=>{ $('#url').value = DEMO; scan(DEMO); });
+</script>
+</body>
+</html>
