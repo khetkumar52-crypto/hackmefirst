@@ -492,23 +492,22 @@ $('#bcheck').addEventListener('click', async ()=>{
       d = cand; break;
     }
   }
-    const list = d && d.breaches && d.breaches[0] ? d.breaches[0] : null;
-    const err = d && d.Error ? String(d.Error) : (d && d.error ? String(d.error) : null);
-    if(!d || (list === null && !(err && err.toLowerCase().indexOf('not found') >= 0))){
-      out(b,'<p class="dim">The leak database did not answer, so I cannot say whether this email is safe. Try again in a minute.</p>');
-      return;
-    }
-    if(list && list.length){
-      const shown = list.slice(0,15);
-      out(b,'<p><b>'+list.length+' leaks</b> include this email'+(list.length>15?' (showing 15)':'')+':</p><p class="dim">'+shown.map(esc).join(', ')+'</p><p><b>What this means:</b> the password you used on those sites is now in criminal hands.</p><p><b>Do tonight:</b> change the password on every site from that list, never reuse the old one, and turn on 2-factor.</p>');
-      return;
-    }
-    if(err && err.toLowerCase().indexOf('not found') >= 0){
-      out(b,'<p><b>Good news:</b> the leak database says this email is not on any known list.</p><p class="dim">Keep it that way: unique passwords plus 2-factor on every important account.</p>');
-      return;
-    }
-    out(b,'<p class="dim">The leak database gave an answer I could not read, so I cannot say whether this email is safe. Try again in a minute.</p>');
-  }catch(e){ out(b,'<p class="dim">Could not reach the leak database just now. Try again in a minute.</p>'); }
+  if(!d){
+    out(b,'<p class="dim">The leak database did not answer, so I cannot say whether this email is safe. Try again in a minute.</p>');
+    return;
+  }
+  const list = d.breaches && d.breaches[0] ? d.breaches[0] : null;
+  const err = d.Error ? String(d.Error) : null;
+  if(list && list.length){
+    const shown = list.slice(0,15);
+    out(b,'<p><b>'+list.length+' leaks</b> include this email'+(list.length>15?' (showing 15)':'')+':</p><p class="dim">'+shown.map(esc).join(', ')+'</p><p><b>What this means:</b> the password you used on those sites is now in criminal hands.</p><p><b>Do tonight:</b> change the password on every site from that list, never reuse the old one, and turn on 2-factor.</p>');
+    return;
+  }
+  if(err && err.toLowerCase().indexOf('not found') >= 0){
+    out(b,'<p><b>Good news:</b> the leak database says this email is not on any known list.</p><p class="dim">Keep it that way: unique passwords plus 2-factor on every important account.</p>');
+    return;
+  }
+  out(b,'<p class="dim">The leak database gave an answer I could not read, so I cannot say whether this email is safe. Try again in a minute.</p>');
 });
 
 $('#pcheck').addEventListener('click', async ()=>{
