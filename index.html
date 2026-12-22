@@ -436,21 +436,60 @@ $('#tabbtn-shop').addEventListener('click', ()=>showTab('shop'));
 
 function out(el, html){ el.hidden = false; el.innerHTML = html; }
 
+async function personalFetch(url){
+  const tries = [
+    'https://api.allorigins.win/raw?url=' + encodeURIComponent(url),
+    'https://r.jina.ai/' + url,
+    url
+  ];
+  for(const u of tries){
+    try{
+      const c = new AbortController(); const t = setTimeout(()=>c.abort(), 20000);
+      const r = await fetch(u, {signal:c.signal});
+      clearTimeout(t);
+      const text = await r.text();
+      if(text && text.length) return text;
+    }catch(e){ /* next */ }
+  }
+  return null;
+}
+function parseJsonLoose(text){
+  if(!text) return null;
+  let d = null;
+  const i = text.indexOf('{');
+  if(i < 0) return null;
+  try{ d = JSON.parse(text.slice(i)); }catch(e){ return null; }
+  if(d && typeof d.contents === 'string' && d.contents.indexOf('{') >= 0){
+    const d2 = parseJsonLoose(d.contents);
+    if(d2) return d2;
+  }
+  return d;
+}
+
 $('#bcheck').addEventListener('click', async ()=>{
   const email = $('#bemail').value.trim().toLowerCase();
   const b = $('#bout');
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ out(b,'<p class="dim">That does not look like an email address.</p>'); return; }
   out(b,'<p class="dim">Asking the leak database, one moment...</p>');
   try{
-    const r = await grab('https://api.xposedornot.com/v1/check-email/'+encodeURIComponent(email));
-    const d = JSON.parse(r.text);
-    const list = d && d.breaches && d.breaches[0] ? d.breaches[0] : [];
-    if(!list.length){
-      out(b,'<p><b>Good news:</b> this email does not appear in any leak we could check.</p><p class="dim">Keep it that way: unique passwords plus 2-factor on every important account.</p>');
+    const raw = await personalFetch('https://api.xposedornot.com/v1/check-email/'+encodeURIComponent(email));
+    const d = parseJsonLoose(raw);
+    const list = d && d.breaches && d.breaches[0] ? d.breaches[0] : null;
+    const err = d && d.Error ? String(d.Error) : (d && d.error ? String(d.error) : null);
+    if(!d || (list === null && !(err && err.toLowerCase().indexOf('not found') >= 0))){
+      out(b,'<p class="dim">The leak database did not answer, so I cannot say whether this email is safe. Try again in a minute.</p>');
       return;
     }
-    const shown = list.slice(0,15);
-    out(b,'<p><b>'+list.length+' leaks</b> include this email'+(list.length>15?' (showing 15)':'')+':</p><p class="dim">'+shown.map(esc).join(', ')+'</p><p><b>What this means:</b> the password you used on those sites is now in criminal hands.</p><p><b>Do tonight:</b> change the password on every site from that list, never reuse the old one, and turn on 2-factor.</p>');
+    if(list && list.length){
+      const shown = list.slice(0,15);
+      out(b,'<p><b>'+list.length+' leaks</b> include this email'+(list.length>15?' (showing 15)':'')+':</p><p class="dim">'+shown.map(esc).join(', ')+'</p><p><b>What this means:</b> the password you used on those sites is now in criminal hands.</p><p><b>Do tonight:</b> change the password on every site from that list, never reuse the old one, and turn on 2-factor.</p>');
+      return;
+    }
+    if(err && err.toLowerCase().indexOf('not found') >= 0){
+      out(b,'<p><b>Good news:</b> the leak database says this email is not on any known list.</p><p class="dim">Keep it that way: unique passwords plus 2-factor on every important account.</p>');
+      return;
+    }
+    out(b,'<p class="dim">The leak database gave an answer I could not read, so I cannot say whether this email is safe. Try again in a minute.</p>');
   }catch(e){ out(b,'<p class="dim">Could not reach the leak database just now. Try again in a minute.</p>'); }
 });
 
@@ -462,10 +501,17 @@ $('#pcheck').addEventListener('click', async ()=>{
   try{
     const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(pw));
     const hex = Array.from(new Uint8Array(buf)).map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
-    const r = await grab('https://api.pwnedpasswords.com/range/'+hex.slice(0,5));
+    const c = new AbortController(); const t = setTimeout(()=>c.abort(), 20000);
+    const r = await fetch('https://api.pwnedpasswords.com/range/'+hex.slice(0,5), {signal:c.signal});
+    clearTimeout(t);
+    const text = await r.text();
+    if(!/^[0-9A-F]{35}:\d+/m.test(text)){
+      out(p,'<p class="dim">The fingerprint database did not answer, so I cannot say whether this password is safe. Try again in a minute.</p>');
+      return;
+    }
     const suffix = hex.slice(5);
     let n = 0;
-    for(const line of r.text.split('\n')){
+    for(const line of text.split('\n')){
       const parts = line.trim().split(':');
       if(parts[0]===suffix){ n = parseInt(parts[1],10)||0; break; }
     }
